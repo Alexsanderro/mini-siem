@@ -28,12 +28,12 @@ public class EventService {
                 .toList();
     }
 
-    public EventResponse create(@Valid @RequestBody EventRequest dados, HttpServletRequest request) {
+    public EventResponse create(@RequestBody EventRequest dados) {
         Event event = new Event();
         event.setTipo(dados.tipo());
         event.setOrigem(dados.origem());
         event.setUsuario(dados.usuario());
-        event.setIP(request.getRemoteAddr());
+        event.setIP(dados.ip());
         event.setDataHora(dados.dataHora());
         event.setRecebidoEm(Instant.now());
 
@@ -44,7 +44,7 @@ public class EventService {
     private EventResponse converter(Event e){
         ZonedDateTime local = e.getDataHora().atZone(ZoneId.of("America/Sao_Paulo"));
         return new EventResponse(
-                e.getId(), local.toInstant(), e.getOrigem(), e.getTipo(), e.getUsuario()
+                e.getId(), local.toInstant(), e.getOrigem(), e.getTipo(), e.getUsuario(), e.getip(), e.getRecebidoEm()
         );
     }
 
