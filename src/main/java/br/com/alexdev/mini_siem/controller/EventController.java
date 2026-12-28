@@ -6,6 +6,7 @@ import br.com.alexdev.mini_siem.model.Event;
 import br.com.alexdev.mini_siem.repository.EventRepository;
 import br.com.alexdev.mini_siem.service.EventService;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -28,7 +29,7 @@ public class EventController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public EventResponse create(@RequestBody EventRequest data, HttpServletRequest request){
-        return service.create(data, request.getRemoteAddr());
+    public EventResponse create(@Valid @RequestBody EventRequest data){
+        return service.create(data);
     }
 }

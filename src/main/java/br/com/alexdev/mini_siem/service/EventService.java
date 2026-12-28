@@ -4,8 +4,8 @@ import br.com.alexdev.mini_siem.dto.EventRequest;
 import br.com.alexdev.mini_siem.dto.EventResponse;
 import br.com.alexdev.mini_siem.model.Event;
 import br.com.alexdev.mini_siem.repository.EventRepository;
-import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
+import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestBody;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
@@ -13,6 +13,7 @@ import java.time.ZonedDateTime;
 import java.time.Instant;
 import java.util.List;
 
+@Service
 public class EventService {
 
     private final EventRepository repository;
