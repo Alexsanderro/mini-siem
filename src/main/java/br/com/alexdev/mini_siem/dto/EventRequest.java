@@ -3,6 +3,7 @@ package br.com.alexdev.mini_siem.dto;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
+import java.net.InetAddress;
 import java.time.Instant;
 
 public record EventRequest(
@@ -16,6 +17,10 @@ public record EventRequest(
         String tipo,
 
         @NotBlank(message = "O campo Usuario é obrigatorio")
-        String usuario
+        String usuario,
+
+        @NotNull(message = "O campo IP é obrigatório")
+        InetAddress ip
+
 ) {
 }

@@ -2,6 +2,7 @@ package br.com.alexdev.mini_siem.model;
 
 import jakarta.persistence.*;
 
+import java.net.InetAddress;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -16,8 +17,16 @@ public class Event {
     private String origem;
     private String tipo;
     private String usuario;
-    private String IP;
+    private InetAddress ip;
     private Instant recebidoEm;
+
+    public InetAddress getip() {
+        return ip;
+    }
+
+    public void setIP(InetAddress ip) {
+        this.ip = ip;
+    }
 
     public Instant getRecebidoEm() {
         return recebidoEm;
@@ -49,14 +58,6 @@ public class Event {
 
     public void setOrigem(String origem) {
         this.origem = origem;
-    }
-
-    public String getIP() {
-        return IP;
-    }
-
-    public void setIP(String IP) {
-        this.IP = IP;
     }
 
     public String getUsuario() {
