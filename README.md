@@ -12,9 +12,8 @@ Pré-requisito: Java e Docker instalados.
 
 ```bash
 git clone https://github.com/Alexsanderro/mini-siem
-docker start
 docker compose up -d
-start application
+./mvnw spring-boot:run
 ```
 
 ## Roadmap
@@ -25,8 +24,8 @@ start application
 - [X] Camada service
 - [X] Validação da entrada e respostas de erro 400
 - [X] IP de origem do evento, data/hora em um só campo e tipo como enum
-- [ ] Testes com JUnit, Mockito e Testcontainers
-- [ ] CI com GitHub Actions
+- [X] Testes com JUnit, Mockito e Testcontainers
+- [X] CI com GitHub Actions
 
 ### Etapa 2: Ingestão de logs
 - [ ] Container SSH gerando o `auth.log`
@@ -47,7 +46,7 @@ start application
 - [ ] Deploy na AWS
 
 ## Tecnologias
-Java e Spring Boot
+Java, Spring Boot, PostgreSQL, Docker e GitHub Actions
 
 ## Licença
 MIT
